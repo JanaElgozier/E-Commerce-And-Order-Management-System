@@ -1,10 +1,9 @@
 package src.model;
 
 import java.util.*;
-import src.manager.ProductManager;
 
 public class Cart {
-    private final List<CartItem> items = new Arraylist<>();
+    private final List<CartItem> items = new ArrayList<>();
 
     public Cart(){
     }
