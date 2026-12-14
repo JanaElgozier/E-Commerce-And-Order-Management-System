@@ -1,0 +1,43 @@
+package src.model;
+
+public class CartItem {
+    private Product product;
+    private int quantity;
+
+    public CartItem(){
+        this.product = null;
+        this.quantity = 0;
+    }
+
+    public CartItem(Product product, int quantity){
+            this.product = product;
+            this.quantity = quantity;
+    }
+
+    public Product getProduct(){
+        return product;
+    }
+
+    public void setProduct(Product product){
+        this.product = product;
+    }
+
+    public int getQuantity(){
+        return quantity;
+    }
+
+    public void setQuantity(int quantity){
+        if(this.product != null){
+            if (quantity > 0 && quantity <= this.product.getAvailableQuantity()){
+                this.quantity = quantity;
+            }
+        }
+    }
+
+    public double getSubtotal(){
+        if (this.product != null){
+            return this.quantity * this.product.getPrice();
+        }
+        return 0;        
+    }
+}
