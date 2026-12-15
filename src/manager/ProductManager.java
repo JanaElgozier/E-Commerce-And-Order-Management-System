@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductManager{
-    private static List<Product> products = new ArrayList<>();
+    private final List<Product> products = new ArrayList<>();
     private CategoryManager categoryManager = new CategoryManager();
 
     // Add Product

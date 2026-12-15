@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CategoryManager{
-    private static List<Category> categories = new ArrayList<>();
+    private final List<Category> categories = new ArrayList<>();
 
     // Add Category
     public boolean addCategory(Category c){
