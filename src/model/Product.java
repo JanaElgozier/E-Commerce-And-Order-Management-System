@@ -13,6 +13,7 @@ public class Product {
         this.productCode = productCode;
         this.description = description;
         this.category = category;
+        this.price = price;
         this.availableQuantity = availableQuantity;
     }
 

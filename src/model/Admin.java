@@ -5,7 +5,7 @@ public class Admin extends User{
         super(id, username, password, fullname, email, phone,"Admin" );
     }
     @Override
-    public boolean hasPermission(String permisson){
+    public boolean hasPermission(String permission){
     return true;
     }
     

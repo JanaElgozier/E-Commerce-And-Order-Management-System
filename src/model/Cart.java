@@ -1,5 +1,4 @@
 package src.model;
-
 import java.util.*;
 
 public class Cart {
@@ -21,7 +20,7 @@ public class Cart {
         CartItem findingItem = findItemByCode(product.getProductCode());
         if(findingItem != null){
             int newQuantity = findingItem.getQuantity() + quantity ;
-            if(newQuantity > product.getAvailableQuantity()){
+            if(newQuantity > findingItem.getProduct().getAvailableQuantity()){
                 return false;
             }
             findingItem.setQuantity(newQuantity);

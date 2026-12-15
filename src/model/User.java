@@ -37,7 +37,10 @@ public  abstract class User{
     public void setId(String id) {
         this.id = id;
     }
-
+    
+    public String getId() {
+        return id;
+    }
     public String getFullname() {
         return fullname;
     }
@@ -62,9 +65,7 @@ public  abstract class User{
         this.phone = phone;
     }
 
-    public String getId() {
-        return id;
-    }
+
 
     public String getRole() {
         return role;
@@ -73,6 +74,6 @@ public  abstract class User{
     public void setRole(String role) {
         this.role = role;
     }
-    public abstract boolean hasPermission(String premission);
+    public abstract boolean hasPermission(String permission);
 }
  
