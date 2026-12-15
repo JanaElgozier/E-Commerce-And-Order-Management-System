@@ -26,6 +26,9 @@ public class UserManager{
         if(u.getId().equals(id)){
            return u ;
         }
+            if(u.getId().equals(id)){
+            return u ;
+            }
         } 
         return null;
     }
