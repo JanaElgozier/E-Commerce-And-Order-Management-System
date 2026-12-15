@@ -1,13 +1,16 @@
-package src.manager;
-
-import src.model.Category;
+package manager;
+import io.FileHandler;
+import model.Category;
 import java.util.ArrayList;
 import java.util.List;
 
 public class CategoryManager{
-    private final List<Category> categories = new ArrayList<>();
+    private  List<Category> categories = new ArrayList<>();
 
-    // Add Category
+    public CategoryManager() {
+    loadCategories();
+}
+
     public boolean addCategory(Category c){
         if(c == null || c.getName() == null || c.getName().trim().isEmpty() || 
         c.getCategoryId() == null || c.getCategoryId().trim().isEmpty()){
@@ -20,6 +23,7 @@ public class CategoryManager{
         }
 
         categories.add(c);
+        saveCategories();
         return true;
     }
     
@@ -35,7 +39,7 @@ public class CategoryManager{
         return null;
     }
     
-    // Update Category
+    
     public boolean updateCategory(String categoryId, String newName, String newDescription){
         Category c = findById(categoryId);
         if(c == null){
@@ -50,10 +54,11 @@ public class CategoryManager{
 
         c.setName(newName.trim());
         c.setDescription(newDescription.trim());
+        saveCategories();
         return true;
     }
 
-    //Delete Category
+    
     public boolean deleteCategory(String categoryId){
         Category c = findById(categoryId);
         if(c == null){
@@ -62,6 +67,7 @@ public class CategoryManager{
         }
 
         categories.remove(c);
+        saveCategories();
         return true;
     }
 
@@ -86,4 +92,17 @@ public class CategoryManager{
         }
         return results;
     }
+
+    public void saveCategories() {
+    FileHandler.saveToFile(categories, "data/categories.dat");
+}
+@SuppressWarnings("unchecked")
+private void loadCategories() {
+    Object data = FileHandler.readFromFile("data/categories.dat");
+
+    if (data instanceof List<?>) {
+        categories = (List<Category>) data;
+    }
+}
+
 }

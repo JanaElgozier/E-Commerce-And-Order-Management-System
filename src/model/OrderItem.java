@@ -1,6 +1,8 @@
-package src.model;
+package model;
 
-public class OrderItem {
+import java.io.Serializable;
+
+public class OrderItem implements Serializable {
     private Product product;
     private int quantity;
     private double priceAtPurchase;

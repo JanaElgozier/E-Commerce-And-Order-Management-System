@@ -1,5 +1,8 @@
-package src.model;
-public  abstract class User{
+package model;
+
+import java.io.Serializable;
+
+public  abstract class User implements Serializable{
     private String id;
     private String username;
     private String password;

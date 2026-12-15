@@ -1,7 +1,8 @@
-package src.model;
+package model;
 import java.util.*;
+import java.io.Serializable;
 import java.time.LocalDateTime;
-public class Order {
+public class Order implements Serializable {
     private String orderId;
     private Customer customer;
     private List<OrderItem> items;

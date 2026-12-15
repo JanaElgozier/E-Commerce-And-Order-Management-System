@@ -1,6 +1,6 @@
-package src.manager;
+package manager;
  
-import src.model.Product;
+import model.Product;
 import java.util.ArrayList;
 import java.util.List;
  
@@ -10,8 +10,12 @@ public class InventoryManager {
     private ProductManager productManager;
  
     public InventoryManager(ProductManager productManager) {
-        this.productManager = productManager;
+    if (productManager == null) {
+        throw new IllegalArgumentException("ProductManager cannot be null");
     }
+
+    this.productManager = productManager;
+}
  
     // Get Available Quantity (-1 if product does not exist)
     public int getAvailableQuantity(String productCode) {
@@ -63,6 +67,7 @@ public class InventoryManager {
             return false;
         }
         p.setAvailableQuantity(newQuantity);
+        productManager.saveProducts();
         return true;
     }
  
@@ -74,6 +79,7 @@ public class InventoryManager {
             return false;
         }
         p.setAvailableQuantity(p.getAvailableQuantity() + amount);
+        productManager.saveProducts();
         return true;
     }
  
@@ -84,6 +90,7 @@ public class InventoryManager {
         }
         Product p = productManager.findByProductCode(productCode);
         p.setAvailableQuantity(p.getAvailableQuantity() - quantity);
+        productManager.saveProducts();
         return true;
     }
  

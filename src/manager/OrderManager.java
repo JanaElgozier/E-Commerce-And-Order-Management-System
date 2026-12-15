@@ -1,10 +1,12 @@
-package src.manager;
-import src.model.*;
+package manager;
+import model.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class OrderManager {
+import io.FileHandler;
+
+public class OrderManager  {
 
     private List<Order> orders = new ArrayList<>();
 
@@ -12,12 +14,12 @@ public class OrderManager {
 
     public OrderManager(InventoryManager inventoryManager) {
         if (inventoryManager == null) {
-            throw new IllegalArgumentException("InventoryManager cannot be null");
-        }
-
-        this.inventoryManager = inventoryManager;
+        throw new IllegalArgumentException("InventoryManager cannot be null");
     }
 
+    this.inventoryManager = inventoryManager;
+    loadOrders();
+}
     private String generateOrderId() {
         return "ORD-" + UUID.randomUUID().toString().substring(0, 8);
     }
@@ -48,9 +50,7 @@ public class OrderManager {
                 return null;
             }
 
-            orderItems.add(
-                new OrderItem(item.getProduct(), item.getQuantity())
-            );
+            orderItems.add(new OrderItem(item.getProduct(), item.getQuantity()));
         }
 
         
@@ -61,6 +61,7 @@ public class OrderManager {
         );
 
         orders.add(order);
+        saveOrders();
 
         cart.clearCart();
 
@@ -117,6 +118,7 @@ public class OrderManager {
         }
 
         order.setStatus(OrderStatus.CONFIRMED);
+        saveOrders();
 
         return true;
     }
@@ -148,6 +150,7 @@ public class OrderManager {
         }
 
         order.setStatus(OrderStatus.CANCELLED);
+        saveOrders();
 
         return true;
     }
@@ -162,6 +165,7 @@ public class OrderManager {
         }
 
         order.setStatus(newStatus);
+        saveOrders();
 
         return true;
     }
@@ -208,4 +212,18 @@ public class OrderManager {
 
         return results;
     }
+
+    private void saveOrders() {
+    FileHandler.saveToFile(orders, "data/orders.dat");
+}
+
+@SuppressWarnings("unchecked")
+private void loadOrders() {
+
+    Object data = FileHandler.readFromFile("data/orders.dat");
+
+    if (data instanceof List<?>) {
+        orders = (List<Order>) data;
+    }
+}
 }

@@ -1,4 +1,4 @@
-package src.model;
+package model;
 public class Employee extends User{
 
     public Employee(String id, String username, String password, String fullname, String email, String phone) {
