@@ -1,6 +1,6 @@
-package src.manager;
+package manager;
 import java.util.*;
-import src.model.User;
+import model.User;
 public class AuthenticationManager{
     private final List<User> users;
     private User currentUser;

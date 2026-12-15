@@ -1,15 +1,23 @@
-package src.manager;
-
-import src.model.Product;
-import src.model.Category;
+package manager;
+import io.FileHandler;
+import model.Product;
+import model.Category;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ProductManager{
-    private static List<Product> products = new ArrayList<>();
-    private CategoryManager categoryManager = new CategoryManager();
+    private List<Product> products = new ArrayList<>();
+    private CategoryManager categoryManager;
+    public ProductManager(CategoryManager categoryManager) {
+    if (categoryManager == null) {
+        throw new IllegalArgumentException("CategoryManager cannot be null");
+    }
 
-    // Add Product
+    this.categoryManager = categoryManager;
+    loadProducts();
+}
+
+    
     public boolean addProduct(Product p){
         if(p == null || p.getName() == null || p.getName().trim().isEmpty() || 
         p.getProductCode() == null || p.getProductCode().trim().isEmpty() || 
@@ -49,7 +57,7 @@ public class ProductManager{
         return null;
     }
 
-    // Update Product
+    
     public boolean updateProduct(String productCode, String newName, String newDescription, double newPrice, int newAvailableQuantity, Category newCategory){
         Product p = findByProductCode(productCode);
         if(p == null){
@@ -72,10 +80,11 @@ public class ProductManager{
         p.setPrice(newPrice);
         p.setAvailableQuantity(newAvailableQuantity);
         p.setCategory(newCategory);
+        saveProducts();
         return true;
     }
 
-    // Delete Product
+    
     public boolean deleteProduct(String productCode){
         Product p = findByProductCode(productCode);
         if(p == null){
@@ -84,6 +93,7 @@ public class ProductManager{
         }
 
         products.remove(p);
+        saveProducts();
         return true;
     }
 
@@ -137,4 +147,16 @@ public class ProductManager{
         }
         return results;
     }
+    public void saveProducts() {
+    FileHandler.saveToFile(products, "data/products.dat");
+}
+
+@SuppressWarnings("unchecked")
+private void loadProducts() {
+    Object data = FileHandler.readFromFile("data/products.dat");
+
+    if (data instanceof List<?>) {
+        products = (List<Product>) data;
+    }
+}
 }

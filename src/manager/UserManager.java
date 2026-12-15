@@ -1,14 +1,20 @@
-package src.manager;
+package manager;
 import java.util.*;
-import src.model.User;
+import model.User;
+import io.FileHandler;
 public class UserManager{
-    private final List<User> users= new ArrayList<>();
+    private  List<User> users= new ArrayList<>();
+
+    public UserManager() {
+        loadUsers();
+    }
 
     public List<User> getUsers() {
         return users;
     }
     public void addUser(User user){
         users.add(user);
+        saveUsers();
     }
     public boolean deleteUser(String id){
         boolean removed=false;
@@ -18,7 +24,7 @@ public class UserManager{
                 removed=true;
                 break;
             }
-        }
+        }saveUsers();
         return removed;
     }
     public User findById(String id){
@@ -53,8 +59,22 @@ public class UserManager{
         u.setPhone(phone);
         u.setUsername(username);
         }
+        saveUsers();
     }
     public boolean hasPermission(User user,String permission){
         return user!=null&& user.hasPermission(permission);
     }
+
+    public void saveUsers() {
+    FileHandler.saveToFile(users, "data/users.dat");
+}
+
+@SuppressWarnings("unchecked")
+private void loadUsers() {
+    Object data = FileHandler.readFromFile("data/users.dat");
+
+    if (data instanceof List<?>) {
+        users = (List<User>) data;
+    }
+}
 }

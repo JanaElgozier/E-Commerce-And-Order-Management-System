@@ -1,6 +1,8 @@
-package src.model;
+package model;
 
-public class Product {
+import java.io.Serializable;
+
+public class Product implements Serializable {
     private String name;
     private String productCode;
     private String description;
@@ -13,6 +15,7 @@ public class Product {
         this.productCode = productCode;
         this.description = description;
         this.category = category;
+        this.price = price;
         this.availableQuantity = availableQuantity;
     }
 
