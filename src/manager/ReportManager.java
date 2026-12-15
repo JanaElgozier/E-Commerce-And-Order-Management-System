@@ -1,6 +1,6 @@
-package src.manager;
+package manager;
 
-import src.model.*;
+import model.*;
 import java.util.*;
 import java.util.stream.Collectors;
 
