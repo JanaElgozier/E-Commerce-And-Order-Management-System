@@ -61,6 +61,7 @@ public class CartPanel extends BorderPane {
         return box;
     }
 
+    @SuppressWarnings({ "deprecation", "unchecked" })
     private TableView<CartItem> buildTable() {
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         table.setPlaceholder(new Label("Your cart is empty. Add products to get started."));
