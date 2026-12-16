@@ -1,5 +1,5 @@
 
-package src.gui;
+package gui;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -19,11 +19,11 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import src.manager.UserManager;
-import src.model.Admin;
-import src.model.Customer;
-import src.model.Employee;
-import src.model.User;
+import manager.UserManager;
+import model.Admin;
+import model.Customer;
+import model.Employee;
+import model.User;
 
 import java.util.List;
 import java.util.Optional;

@@ -1,4 +1,4 @@
-package src.gui;
+package gui;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -11,9 +11,9 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import src.manager.AuthenticationManager;
-import src.manager.UserManager;
-import src.model.User;
+import manager.AuthenticationManager;
+import manager.UserManager;
+import model.User;
 
 import java.util.function.Consumer;
 
