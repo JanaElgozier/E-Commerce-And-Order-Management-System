@@ -21,7 +21,6 @@ public class LoginFrame {
 
     private final Stage stage;
     private final AuthenticationManager authManager;
-    private final UserManager userManager;
     private final Consumer<User> onLoginSuccess;
 
     private TextField usernameField;
@@ -34,7 +33,6 @@ public class LoginFrame {
         Consumer<User> onLoginSuccess) {
         this.stage = stage;
         this.authManager = authManager;
-        this.userManager = userManager;
         this.onLoginSuccess = onLoginSuccess;
     }
 

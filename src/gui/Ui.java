@@ -109,7 +109,7 @@ final class Ui {
 
     static TableView<Order> ordersTable(boolean showCustomer) {
         TableView<Order> t = new TableView<>();
-        t.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        t.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         t.setPlaceholder(new Label("No orders to show."));
 
         t.getColumns().add(Ui.<Order>textCol("Order", Order::getOrderId));
@@ -143,7 +143,7 @@ final class Ui {
 
     static TableView<OrderItem> itemsTable() {
         TableView<OrderItem> t = new TableView<>();
-        t.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        t.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         t.setPlaceholder(new Label("Select an order to see its items."));
         t.getColumns().add(Ui.<OrderItem>textCol("Product",
                 i -> i.getProduct() == null ? "Removed product" : i.getProduct().getName()));

@@ -15,6 +15,19 @@ public class ReportManager {
         this.inventoryManager = im;
     }
 
+    public List<Order> getAllOrders() {
+        return orderManager.getAllOrders();
+    }
+
+    public double calculateTotalSales() {
+        double total = 0;
+        for (Order o : orderManager.getAllOrders()) {
+            if (o.getStatus() != OrderStatus.PENDING && o.getStatus() != OrderStatus.CANCELLED)
+                total += o.calculateTotalPrice();
+        }
+        return total;
+    }
+
     public List<Order> getOrdersByDate(LocalDate from, LocalDate to) {
         List<Order> result = new ArrayList<>();
         if (from == null || to == null || to.isBefore(from)) return result;

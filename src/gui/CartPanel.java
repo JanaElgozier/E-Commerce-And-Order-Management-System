@@ -14,7 +14,6 @@ import manager.OrderManager;
 import model.Cart;
 import model.CartItem;
 import model.Customer;
-import model.Order;
 
 public class CartPanel extends BorderPane {
 
@@ -63,9 +62,9 @@ public class CartPanel extends BorderPane {
         return box;
     }
 
-    @SuppressWarnings({ "deprecation", "unchecked" })
+    @SuppressWarnings({"unchecked" })
     private TableView<CartItem> buildTable() {
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         table.setPlaceholder(new Label("Your cart is empty. Add products to get started."));
         table.setSelectionModel(null);
 

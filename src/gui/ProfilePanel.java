@@ -134,14 +134,13 @@ public class ProfilePanel extends VBox {
             return;
         }
 
-        userManager.updateUser(
-                currentUser, currentUser.getId(),
-                fullname,
-                username,
-                email,
-                phone,
-                password
-        );
+        boolean ok = userManager.updateProfile(currentUser, fullname, username, email, phone, password);
+
+        if (!ok) {
+            feedbackLabel.setStyle("-fx-text-fill: #c62828;");
+            feedbackLabel.setText("Could not update profile (username may already be used).");
+            return;
+        }
 
         feedbackLabel.setStyle("-fx-text-fill: #2e7d32;");
         feedbackLabel.setText("Profile updated successfully.");

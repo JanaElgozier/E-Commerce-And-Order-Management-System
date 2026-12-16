@@ -16,12 +16,12 @@ public class AppContext {
         categoryManager = new CategoryManager();
         productManager = new ProductManager(categoryManager);
         inventoryManager = new InventoryManager(productManager);
-        orderManager = new OrderManager(inventoryManager, productManager);
-        reportManager = new ReportManager(orderManager, inventoryManager, productManager);
+        orderManager = new OrderManager(inventoryManager);
+        reportManager = new ReportManager(orderManager, productManager, inventoryManager);
         auth = new AuthenticationManager(userManager.getUsers());
 
         if(userManager.getUsers().isEmpty()){
-            Admin defaultAdmin = new Admin("A1", "admin123", "System Admin", "admin@example.com","01000000000");
+            Admin defaultAdmin = new Admin("A1", "admin", "admin123", "System Admin", "admin@example.com","01000000000");
             userManager.addUser(defaultAdmin, defaultAdmin);
     }
 

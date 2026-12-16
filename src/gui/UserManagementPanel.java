@@ -142,7 +142,12 @@ public class UserManagementPanel extends VBox {
         roleCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getRole()));
         roleCol.setPrefWidth(100);
 
-        userTable.getColumns().addAll(idCol, nameCol, userCol, emailCol, phoneCol, roleCol);
+        userTable.getColumns().add(idCol);
+        userTable.getColumns().add(nameCol);
+        userTable.getColumns().add(userCol);
+        userTable.getColumns().add(emailCol);
+        userTable.getColumns().add(phoneCol);
+        userTable.getColumns().add(roleCol);
         userTable.setPrefHeight(220);
 
         userTable.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, selected) -> {
@@ -230,7 +235,10 @@ public class UserManagementPanel extends VBox {
         }
 
         User newUser = createUserByRole(role, id, username, password, fullname, email, phone);
-        userManager.addUser(newUser, newUser);
+        if (!userManager.addUser(currentUser, newUser)) {
+            showError("Could not add user (duplicate username/ID or access denied).");
+            return;
+        }
         refreshTable(userManager.getUsers());
         clearForm();
         showSuccess("User added.");
@@ -256,7 +264,10 @@ public class UserManagementPanel extends VBox {
             return;
         }
 
-        userManager.updateUser(selected, targetId, fullname, username, email, phone, password);
+        if (!userManager.updateUser(currentUser, targetId, fullname, username, email, phone, password)) {
+            showError("Could not update user (username already used or access denied).");
+            return;
+        }
         refreshTable(userManager.getUsers());
         showSuccess("User '" + targetId + "' updated.");
     }
@@ -275,7 +286,7 @@ public class UserManagementPanel extends VBox {
 
         Optional<ButtonType> result = confirm.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            boolean deleted = userManager.deleteUser(selected.getId());
+            boolean deleted = userManager.deleteUser(currentUser, selected.getId());
             if (deleted) {
                 refreshTable(userManager.getUsers());
                 clearForm();

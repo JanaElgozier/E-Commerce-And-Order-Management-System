@@ -75,7 +75,7 @@ public class CategoryPanel extends VBox {
         searchBox.setAlignment(Pos.CENTER_LEFT);
 
         table = new TableView<>(categoryList);
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         VBox.setVgrow(table, Priority.ALWAYS);
 
         TableColumn<Category, String> colId = new TableColumn<>("ID");
@@ -87,7 +87,9 @@ public class CategoryPanel extends VBox {
         TableColumn<Category, String> colDesc = new TableColumn<>("Description");
         colDesc.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDescription()));
 
-        table.getColumns().addAll(colId, colName, colDesc);
+        table.getColumns().add(colId);
+        table.getColumns().add(colName);
+        table.getColumns().add(colDesc);
 
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel) -> {
             if (newSel != null) {

@@ -61,6 +61,11 @@ public class MainFrame extends BorderPane {
         }
     }
 
+    /** Lets the application add extra screens (profile, admin tools...) after construction. */
+    public Tab addScreen(String title, Node content, Runnable onShow) {
+        return addTab(title, content, onShow);
+    }
+
     private Tab addTab(String title, Node content, Runnable onShow) {
         Tab tab = new Tab(title, content);
         tab.setUserData(onShow);

@@ -123,7 +123,7 @@ public class ProductManagementPanel extends VBox {
         filterBox.setAlignment(Pos.CENTER_LEFT);
 
         table = new TableView<>(productList);
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         VBox.setVgrow(table, Priority.ALWAYS);
 
         TableColumn<Product, String> colCode = new TableColumn<>("Code");
@@ -147,7 +147,12 @@ public class ProductManagementPanel extends VBox {
         TableColumn<Product, String> colDesc = new TableColumn<>("Description");
         colDesc.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getDescription()));
 
-        table.getColumns().addAll(colCode, colName, colPrice, colQty, colCat, colDesc);
+        table.getColumns().add(colCode);
+        table.getColumns().add(colName);
+        table.getColumns().add(colPrice);
+        table.getColumns().add(colQty);
+        table.getColumns().add(colCat);
+        table.getColumns().add(colDesc);
 
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldSel, newSel) -> {
             if (newSel != null) {

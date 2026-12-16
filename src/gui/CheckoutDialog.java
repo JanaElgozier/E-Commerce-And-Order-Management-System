@@ -38,7 +38,7 @@ public class CheckoutDialog extends Dialog<Order> {
 
         // items
         TableView<CartItem> items = new TableView<>();
-        items.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        items.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         items.setPrefHeight(190);
         items.getColumns().add(Ui.<CartItem>textCol("Product", i -> i.getProduct().getName()));
         items.getColumns().add(Ui.<CartItem>textCol("Quantity", i -> String.valueOf(i.getQuantity())));

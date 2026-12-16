@@ -49,17 +49,17 @@ public class ReportsPanel extends BorderPane {
         StringBuilder sb = new StringBuilder();
  
         switch (reportType.getSelectionModel().getSelectedIndex()) {
-            case 0 -> reportManager.getOrderReport(null).forEach(o -> appendOrder(sb, o));
+            case 0 -> reportManager.getAllOrders().forEach(o -> appendOrder(sb, o));
  
-            case 1 -> sb.append(String.format("Total Sales: %.2f", reportManager.getTotalSales()));
+            case 1 -> sb.append(String.format("Total Sales: %.2f", reportManager.calculateTotalSales()));
  
             case 2 -> {
-                for (Map.Entry<String, Integer> e : reportManager.getTopProducts(5))
-                    sb.append(e.getKey()).append(" - Sold: ").append(e.getValue()).append("\n");
+                for (Map.Entry<String, Integer> e : reportManager.getMostOrderedProducts(5))
+                    sb.append(reportManager.getProductName(e.getKey())).append(" (").append(e.getKey()).append(") - Sold: ").append(e.getValue()).append("\n");
             }
  
             case 3 -> {
-                for (Product p : reportManager.getLowStockProducts())
+                for (Product p : reportManager.getLowStock())
                     sb.append(p.getName()).append(" - Stock: ").append(p.getAvailableQuantity()).append("\n");
             }
  
