@@ -70,6 +70,6 @@ public class Product implements Serializable {
     @Override
     public String toString(){
         return "Name: " + name + " - ProductCode: " + productCode + " - Description: " + description + 
-        " - Category: " + category.getName() + " - Price: " + price + " - AvailableQuantity: " + availableQuantity;
+        " - Category: " + (category != null ? category.getName() : "None") + " - Price: " + price + " - AvailableQuantity: " + availableQuantity;
     }
 }

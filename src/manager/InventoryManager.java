@@ -17,26 +17,26 @@ public class InventoryManager {
     this.productManager = productManager;
 }
  
-    // Get Available Quantity (-1 if product does not exist)
+    
     public int getAvailableQuantity(String productCode) {
         Product p = productManager.findByProductCode(productCode);
         if (p == null) return -1;
         return p.getAvailableQuantity();
     }
  
-    // Check If Product Is In Stock
+    
     public boolean isInStock(String productCode) {
         return getAvailableQuantity(productCode) > 0;
     }
  
-    // Check If Requested Quantity Is Available
+    
     public boolean hasEnoughStock(String productCode, int requestedQty) {
         Product p = productManager.findByProductCode(productCode);
         if (p == null || requestedQty <= 0) return false;
         return requestedQty <= p.getAvailableQuantity();
     }
  
-    // Stock Validation: returns null if valid, otherwise an error message
+    
     public String validateQuantity(String productCode, int requestedQty) {
         Product p = productManager.findByProductCode(productCode);
         if (p == null) {
@@ -55,7 +55,7 @@ public class InventoryManager {
         return null;
     }
  
-    // Set Stock To A New Value
+    
     public boolean updateStock(String productCode, int newQuantity) {
         Product p = productManager.findByProductCode(productCode);
         if (p == null) {
@@ -70,8 +70,7 @@ public class InventoryManager {
         productManager.saveProducts();
         return true;
     }
- 
-    // Add New Stock (restock)
+
     public boolean addStock(String productCode, int amount) {
         Product p = productManager.findByProductCode(productCode);
         if (p == null || amount <= 0) {
@@ -83,7 +82,6 @@ public class InventoryManager {
         return true;
     }
  
-    // Reduce Stock (used when an order is confirmed); refuses if not enough stock
     public boolean reduceStock(String productCode, int quantity) {
         if (validateQuantity(productCode, quantity) != null) {
             return false;
@@ -93,8 +91,7 @@ public class InventoryManager {
         productManager.saveProducts();
         return true;
     }
- 
-    // Products With Stock <= threshold
+
     public List<Product> getLowStockProducts(int threshold) {
         List<Product> results = new ArrayList<>();
         for (Product p : productManager.getAllProducts()) {
@@ -104,7 +101,6 @@ public class InventoryManager {
         return results;
     }
  
-    // Out Of Stock Products
     public List<Product> getOutOfStockProducts() {
         return getLowStockProducts(0);
     }

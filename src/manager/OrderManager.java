@@ -157,18 +157,42 @@ public class OrderManager  {
 
     
     public boolean updateOrderStatus(String orderId, OrderStatus newStatus) {
+    Order order = getOrderById(orderId);
+    if (order == null || newStatus == null) return false;
 
-        Order order = getOrderById(orderId);
+    OrderStatus cur = order.getStatus();
+    if (cur == newStatus) return false;
 
-        if (order == null || newStatus == null) {
+    switch (newStatus) {
+        case CONFIRMED:
+            return confirmOrder(orderId);      
+        case CANCELLED:
+            return cancelOrder(orderId);       
+        case PROCESSING:
+            if (cur != OrderStatus.CONFIRMED) return false;
+            break;
+        case SHIPPED:
+            if (cur != OrderStatus.PROCESSING) return false;
+            break;
+        case DELIVERED:
+            if (cur != OrderStatus.SHIPPED) return false;
+            break;
+        default:
             return false;
-        }
-
-        order.setStatus(newStatus);
-        saveOrders();
-
-        return true;
     }
+
+    order.setStatus(newStatus);
+    saveOrders();
+    return true;
+}
+
+
+public boolean cancelOrderByCustomer(String orderId, String customerId) {
+    Order order = getOrderById(orderId);
+    if (order == null || order.getCustomer() == null || customerId == null) return false;
+    if (!order.getCustomer().getId().equalsIgnoreCase(customerId.trim())) return false;
+    return cancelOrder(orderId);   
+}
 
     
     public Order getOrderById(String orderId) {

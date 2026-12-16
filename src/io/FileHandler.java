@@ -5,9 +5,12 @@ import java.io.*;
 public class FileHandler {
 
     public static void saveToFile(Object data, String fileName) {
+        File file = new File(fileName);
+        if (file.getParentFile() != null) {
+            file.getParentFile().mkdirs();  
+        }
 
-        try (ObjectOutputStream out =
-                new ObjectOutputStream(new FileOutputStream(fileName))) {
+        try (ObjectOutputStream out =new ObjectOutputStream(new FileOutputStream(fileName))) {
 
             out.writeObject(data);
 
