@@ -9,11 +9,12 @@ public class CartItem {
         this.quantity = 0;
     }
 
-    public CartItem(Product product, int quantity){
-            if(product != null && quantity > 0 && quantity <= product.getAvailableQuantity()){
-            this.product = product;
-            this.quantity = quantity;
-            }
+    public CartItem(Product product, int quantity) {
+        if (product == null || quantity <= 0 || quantity > product.getAvailableQuantity()) {
+            throw new IllegalArgumentException("Invalid product or quantity exceeds available stock.");
+        }
+        this.product = product;
+        this.quantity = quantity;
     }
 
     public Product getProduct(){
@@ -21,10 +22,10 @@ public class CartItem {
     }
 
     public void setProduct(Product product){
-            if(product != null && quantity > 0 && quantity <= product.getAvailableQuantity()){
-        this.product = product;
+        if(product != null && quantity > 0 && quantity <= product.getAvailableQuantity()){
+            this.product = product;
+        }
     }
-}
 
     public int getQuantity(){
         return quantity;
