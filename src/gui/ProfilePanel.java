@@ -1,5 +1,5 @@
 
-package src.gui;
+package gui;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -10,8 +10,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import src.manager.UserManager;
-import src.model.User;
+import manager.UserManager;
+import model.User;
 
 public class ProfilePanel extends VBox {
 
