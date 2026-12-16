@@ -3,9 +3,6 @@ import java.util.*;
 
 public class Cart {
     private final List<CartItem> items = new ArrayList<>();
-
-    public Cart(){
-    }
     
     public Cart (List<CartItem> items){
         if (items != null) 
