@@ -207,7 +207,7 @@ public class UserManagementPanel extends VBox {
         if (keyword.isEmpty()) {
             refreshTable(userManager.getUsers());
         } else {
-            refreshTable(userManager.search(keyword));
+            refreshTable(userManager.search(currentUser, keyword));
         }
     }
 
@@ -230,7 +230,7 @@ public class UserManagementPanel extends VBox {
         }
 
         User newUser = createUserByRole(role, id, username, password, fullname, email, phone);
-        userManager.addUser(newUser);
+        userManager.addUser(newUser, newUser);
         refreshTable(userManager.getUsers());
         clearForm();
         showSuccess("User added.");
@@ -256,7 +256,7 @@ public class UserManagementPanel extends VBox {
             return;
         }
 
-        userManager.updateUser(targetId, fullname, username, email, phone, password);
+        userManager.updateUser(selected, targetId, fullname, username, email, phone, password);
         refreshTable(userManager.getUsers());
         showSuccess("User '" + targetId + "' updated.");
     }

@@ -135,7 +135,7 @@ public class ProfilePanel extends VBox {
         }
 
         userManager.updateUser(
-                currentUser.getId(),
+                currentUser, currentUser.getId(),
                 fullname,
                 username,
                 email,
