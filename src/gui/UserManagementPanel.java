@@ -117,7 +117,6 @@ public class UserManagementPanel extends VBox {
         return box;
     }
 
-    @SuppressWarnings("unchecked")
     private void setupTable() {
         TableColumn<User, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getId()));
@@ -276,7 +275,7 @@ public class UserManagementPanel extends VBox {
 
         Optional<ButtonType> result = confirm.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            boolean deleted = userManager.deleteUser(selected.getId(), null);
+            boolean deleted = userManager.deleteUser(selected.getId());
             if (deleted) {
                 refreshTable(userManager.getUsers());
                 clearForm();
@@ -287,7 +286,8 @@ public class UserManagementPanel extends VBox {
         }
     }
 
-    private User createUserByRole(String role, String id, String username, String password,String fullname, String email, String phone) {
+    private User createUserByRole(String role, String id, String username, String password,
+                                  String fullname, String email, String phone) {
         if ("Admin".equalsIgnoreCase(role)) {
             return new Admin(id, username, password, fullname, email, phone);
         } else if ("Employee".equalsIgnoreCase(role)) {

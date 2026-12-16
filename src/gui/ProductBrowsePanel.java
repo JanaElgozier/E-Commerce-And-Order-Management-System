@@ -110,7 +110,7 @@ public class ProductBrowsePanel extends BorderPane {
     }
 
     private TableView<Product> buildTable() {
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         table.setPlaceholder(new Label("No products match your filters."));
 
         TableColumn<Product, String> nameCol = new TableColumn<>("Product");
@@ -147,7 +147,7 @@ public class ProductBrowsePanel extends BorderPane {
             }
         });
 
-        table.getColumns().addAll(nameCol, codeCol, catCol, priceCol, stockCol);
+        table.getColumns().setAll(List.of(nameCol, codeCol, catCol, priceCol, stockCol));
 
         table.setRowFactory(tv -> {
             TableRow<Product> row = new TableRow<>();

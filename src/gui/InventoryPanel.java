@@ -1,6 +1,5 @@
 package gui;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -97,7 +96,7 @@ public class InventoryPanel extends BorderPane {
     }
 
     private TableView<Product> buildTable() {
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         table.setPlaceholder(new Label("No products to show."));
 
         TableColumn<Product, String> nameCol = new TableColumn<>("Product");
@@ -137,7 +136,7 @@ public class InventoryPanel extends BorderPane {
             }
         });
 
-        table.getColumns().addAll(nameCol, codeCol, catCol, priceCol, qtyCol, statusCol);
+        table.getColumns().setAll(List.of(nameCol, codeCol, catCol, priceCol, qtyCol, statusCol));
         table.getSelectionModel().selectedItemProperty().addListener((o, a, b) -> onSelectionChanged());
         return table;
     }
