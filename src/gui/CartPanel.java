@@ -26,7 +26,7 @@ public class CartPanel extends BorderPane {
     private final Cart cart;
     private final Customer customer;
     private final OrderManager orderManager;
-    private final Runnable onOrderPlaced; 
+    private final Runnable onOrderPlaced; // optional callback (e.g. go back to products)
 
     private final ObservableList<CartItem> data = FXCollections.observableArrayList();
     private final TableView<CartItem> table = new TableView<>(data);
@@ -51,6 +51,8 @@ public class CartPanel extends BorderPane {
 
         refresh();
     }
+
+    // ---------- UI building ----------
 
     private VBox buildHeader() {
         Label title = new Label("Your cart");
@@ -96,7 +98,7 @@ public class CartPanel extends BorderPane {
                 q.setAlignment(Pos.CENTER);
 
                 minus.setOnAction(e -> {
-                    cart.updateQuantity(code, qty - 1); 
+                    cart.updateQuantity(code, qty - 1); // 0 removes the item
                     showStatus(null, false);
                     refresh();
                 });
@@ -165,24 +167,21 @@ public class CartPanel extends BorderPane {
         return box;
     }
 
+    // ---------- Actions ----------
+
     private void placeOrder() {
         if (customer == null) {
             showStatus("Log in as a customer to place an order.", true);
             return;
         }
-        Order order = orderManager.createOrder(customer, cart);
-        if (order == null) {
-            showStatus("Could not place the order. Check that every item is still in stock.", true);
-            refresh();
-            return;
-        }
-        refresh(); 
-        Alert ok = new Alert(Alert.AlertType.INFORMATION);
-        ok.setTitle("Order placed");
-        ok.setHeaderText("Order " + order.getOrderId() + " is pending");
-        ok.setContentText("Total: " + money(order.calculateTotalPrice()));
-        ok.showAndWait();
-        if (onOrderPlaced != null) onOrderPlaced.run();
+        CheckoutDialog dialog = new CheckoutDialog(customer, cart, orderManager);
+        dialog.showAndWait().ifPresent(order -> {
+            refresh(); // createOrder already cleared the cart
+            showStatus("Order " + order.getOrderId() + " placed. Total: "
+                    + money(order.calculateTotalPrice()), false);
+            if (onOrderPlaced != null) onOrderPlaced.run();
+        });
+        refresh(); // also covers the case where stock changed while the dialog was open
     }
 
     private void confirmClear() {
@@ -198,6 +197,7 @@ public class CartPanel extends BorderPane {
         });
     }
 
+    /** Re-read the cart and update every part of the panel. Call this after adding items from outside. */
     public void refresh() {
         data.setAll(cart.getItems());
         int units = 0;
@@ -209,6 +209,8 @@ public class CartPanel extends BorderPane {
         clearBtn.setDisable(empty);
         table.refresh();
     }
+
+    // ---------- Helpers ----------
 
     private TableColumn<CartItem, String> textColumn(String title, Function<CartItem, String> f) {
         TableColumn<CartItem, String> col = new TableColumn<>(title);
