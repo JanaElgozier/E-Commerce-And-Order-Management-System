@@ -9,10 +9,11 @@ public class AuthenticationManager{
         this.users = users;
     }
     public boolean login(String username,String password){
+        if (username == null || password == null) return false;
         for(User u:users){
-            if(u.getUsername().equalsIgnoreCase(username)&&u.getPassword().equalsIgnoreCase(password)){
-               currentUser=u; 
-               return true;
+            if(u.getUsername().equalsIgnoreCase(username)&&u.getPassword().equals(password)){
+            currentUser=u; 
+            return true;
             }
         }
         return false;
@@ -27,4 +28,4 @@ public class AuthenticationManager{
     
 }
     
-   
+

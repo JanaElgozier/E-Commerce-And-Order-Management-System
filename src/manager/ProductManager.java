@@ -42,6 +42,7 @@ public class ProductManager{
         }
 
         products.add(p);
+        saveProducts();
         return true;
     }
 
@@ -97,12 +98,11 @@ public class ProductManager{
         return true;
     }
 
-    // Get All Products
+    
     public List<Product> getAllProducts(){
         return new ArrayList<>(products);
     }
 
-    // Filter Products by Category
     public List<Product> getProductsByCategory(String categoryId) {
         List<Product> results = new ArrayList<>();
         if (categoryId == null || categoryId.trim().isEmpty()) {
@@ -116,7 +116,7 @@ public class ProductManager{
         return results;
     }
 
-    // Search Products by Name or Code
+    
     public List<Product> searchProducts(String keyword) {
         List<Product> results = new ArrayList<>();
         if (keyword == null || keyword.trim().isEmpty()) {
@@ -133,7 +133,7 @@ public class ProductManager{
         return results;
     }
 
-    // Search By Price Range
+    
     public List<Product> searchByPriceRange(double minPrice, double maxPrice) {
         List<Product> results = new ArrayList<>();
         if (minPrice < 0 || maxPrice < minPrice) {
@@ -154,9 +154,14 @@ public class ProductManager{
 @SuppressWarnings("unchecked")
 private void loadProducts() {
     Object data = FileHandler.readFromFile("data/products.dat");
-
     if (data instanceof List<?>) {
         products = (List<Product>) data;
+        for (Product p : products) {
+            if (p.getCategory() != null) {
+                Category real = categoryManager.findById(p.getCategory().getCategoryId());
+                if (real != null) p.setCategory(real);
+            }
+        }
     }
 }
 }
