@@ -1,5 +1,5 @@
 
-package src.gui;
+package gui;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -19,11 +19,11 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import src.manager.UserManager;
-import src.model.Admin;
-import src.model.Customer;
-import src.model.Employee;
-import src.model.User;
+import manager.UserManager;
+import model.Admin;
+import model.Customer;
+import model.Employee;
+import model.User;
 
 import java.util.List;
 import java.util.Optional;
@@ -117,6 +117,7 @@ public class UserManagementPanel extends VBox {
         return box;
     }
 
+    @SuppressWarnings("unchecked")
     private void setupTable() {
         TableColumn<User, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getId()));
@@ -275,7 +276,7 @@ public class UserManagementPanel extends VBox {
 
         Optional<ButtonType> result = confirm.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            boolean deleted = userManager.deleteUser(selected.getId());
+            boolean deleted = userManager.deleteUser(selected.getId(), null);
             if (deleted) {
                 refreshTable(userManager.getUsers());
                 clearForm();
@@ -286,8 +287,7 @@ public class UserManagementPanel extends VBox {
         }
     }
 
-    private User createUserByRole(String role, String id, String username, String password,
-                                  String fullname, String email, String phone) {
+    private User createUserByRole(String role, String id, String username, String password,String fullname, String email, String phone) {
         if ("Admin".equalsIgnoreCase(role)) {
             return new Admin(id, username, password, fullname, email, phone);
         } else if ("Employee".equalsIgnoreCase(role)) {
