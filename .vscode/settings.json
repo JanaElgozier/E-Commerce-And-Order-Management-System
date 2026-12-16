@@ -11,6 +11,17 @@
         "c:\\Java\\openjfx-25.0.5.1_windows-x64_bin-sdk\\javafx-sdk-25.0.5.1\\lib\\javafx-swt.jar",
         "c:\\Java\\openjfx-25.0.5.1_windows-x64_bin-sdk\\javafx-sdk-25.0.5.1\\lib\\jdk.jsobject.jar",
         "c:\\Java\\openjfx-25.0.5.1_windows-x64_bin-sdk\\javafx-sdk-25.0.5.1\\lib\\jfx.incubator.input.jar",
-        "c:\\Java\\openjfx-25.0.5.1_windows-x64_bin-sdk\\javafx-sdk-25.0.5.1\\lib\\jfx.incubator.richtext.jar"
+        "c:\\Java\\openjfx-25.0.5.1_windows-x64_bin-sdk\\javafx-sdk-25.0.5.1\\lib\\jfx.incubator.richtext.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/javafx.base.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/javafx.controls.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/javafx.fxml.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/javafx.graphics.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/javafx.media.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/javafx.swing.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/javafx.web.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/javafx-swt.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/jdk.jsobject.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/jfx.incubator.input.jar",
+        "/home/adham/Downloads/java/openjfx-27.0.1.1_linux-x64_bin-sdk/javafx-sdk-27.0.1.1/lib/jfx.incubator.richtext.jar"
     ]
 }
