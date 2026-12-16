@@ -29,9 +29,9 @@ public class LoginFrame {
     private Label statusLabel;
 
     public LoginFrame(Stage stage,
-                      AuthenticationManager authManager,
-                      UserManager userManager,
-                      Consumer<User> onLoginSuccess) {
+        AuthenticationManager authManager,
+        UserManager userManager,
+        Consumer<User> onLoginSuccess) {
         this.stage = stage;
         this.authManager = authManager;
         this.userManager = userManager;
